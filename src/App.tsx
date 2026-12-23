@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import { CatalogHeader } from "@/components/CatalogHeader"
+import { BackToTop } from "@/components/BackToTop"
 import { CatalogSearch } from "@/components/CatalogSearch"
 import { CatalogResults } from "@/components/CatalogResults"
 import { PRODUCT_PAGE_SIZE, type Product } from "@/lib/products"
@@ -12,6 +13,7 @@ export default function App() {
   const [query, setQuery] = useState("")
   const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE)
   const searchInput = useRef<HTMLInputElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   function purchase(product: Product) {
     setPurchaseCount((count) => count + 1)
@@ -38,7 +40,11 @@ export default function App() {
       <CatalogHeader purchaseCount={purchaseCount} />
       <main className="mx-auto max-w-[1440px] px-4 pt-8 pb-12 sm:px-6 lg:px-16 lg:pt-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight sm:text-5xl xl:text-[3.375rem]">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-[2.125rem] leading-tight font-bold tracking-tight sm:text-5xl xl:text-[3.375rem]"
+          >
             Каталог товаров
           </h1>
           <CatalogSearch
@@ -59,6 +65,7 @@ export default function App() {
           onClear={clearSearch}
         />
       </main>
+      <BackToTop headingRef={headingRef} />
     </div>
   )
 }
