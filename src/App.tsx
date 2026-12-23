@@ -1,8 +1,15 @@
-import { Search } from "lucide-react"
+import { AlertCircle, Search } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { useProducts } from "@/hooks/useProducts"
+import { formatPrice } from "@/lib/products"
 import { CatalogGridSkeleton } from "@/components/CatalogGridSkeleton"
 import { Input } from "@/components/ui/input"
 
 export default function App() {
+  const { state, retry } = useProducts()
+
   return (
     <div className="min-h-dvh">
       <header className="border-b border-border">
@@ -52,9 +59,60 @@ export default function App() {
             <h2 id="catalog-heading" className="text-sm font-semibold">
               Все товары
             </h2>
-            <p className="text-sm text-muted-foreground">Предпросмотр сетки</p>
+            <p
+              role="status"
+              className="font-mono text-sm text-muted-foreground tabular-nums"
+            >
+              {state.status === "loading"
+                ? "Загрузка товаров…"
+                : state.status === "success"
+                  ? `Товаров: ${state.products.length}`
+                  : "Не загружено"}
+            </p>
           </div>
-          <CatalogGridSkeleton />
+
+          {state.status === "loading" && <CatalogGridSkeleton />}
+          {state.status === "error" && (
+            <Alert
+              variant="destructive"
+              className="flex flex-col items-center gap-3 rounded-none p-10 text-center"
+            >
+              <AlertCircle aria-hidden="true" className="size-7" />
+              <AlertTitle className="text-lg font-semibold">
+                Не удалось загрузить товары
+              </AlertTitle>
+              <AlertDescription className="text-muted-foreground">
+                Проверьте соединение и повторите попытку.
+              </AlertDescription>
+              <Button onClick={retry} className="mt-1 h-11 px-6">
+                Повторить
+              </Button>
+            </Alert>
+          )}
+          {state.status === "success" &&
+            (state.products.length === 0 ? (
+              <p className="border border-border p-8 text-center text-muted-foreground">
+                Нет товаров
+              </p>
+            ) : (
+              <ul className="catalog-grid">
+                {state.products.map((product) => (
+                  <li key={product.id}>
+                    <Card className="h-full gap-0 rounded-none border border-border py-0 ring-0">
+                      <CardContent className="grid min-h-24 content-center gap-1 p-3">
+                        <p className="text-xs text-muted-foreground">
+                          {product.category}
+                        </p>
+                        <h3 className="font-semibold">{product.title}</h3>
+                        <p className="font-mono text-base font-semibold tabular-nums">
+                          {formatPrice(product.price)}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            ))}
         </section>
       </main>
     </div>

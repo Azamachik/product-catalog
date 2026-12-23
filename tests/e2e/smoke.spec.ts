@@ -22,6 +22,7 @@ for (const [width, columns] of [
   test(`catalog layout at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/")
+    await expect(page.getByRole("status")).toHaveText("Товаров: 18")
     const grid = page.locator(".catalog-grid")
     await expect(grid).toBeVisible()
     expect(
