@@ -10,6 +10,8 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
+Playwright проверяет собранную версию (`pnpm build` перед `pnpm test:e2e`), не занимая порт dev-сервера.
+
 ## Критерии приёмки
 
 - [ ] Fetch: штатная загрузка, медленная сеть, ошибка и удачный повтор.
