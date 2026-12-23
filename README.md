@@ -1,0 +1,32 @@
+# Каталог товаров
+
+Тестовое задание: адаптивный SPA-каталог с поиском и просмотром товара.
+
+[Макет Figma: Nothing × Teenage Engineering](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2-%E2%80%94-%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5?node-id=4-3)
+
+## Запуск
+
+Node.js 24, pnpm 10.34.5.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Открыть http://localhost:5173.
+
+## Стек
+
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Base UI), Lucide, Inter. Vitest, Playwright, ESLint, Prettier, Husky, lint-staged и GitHub Actions для проверок.
+
+## Документация
+
+- [Требования](docs/requirements.md)
+- [Архитектура и решения](docs/architecture.md)
+- [Тестирование](docs/testing.md)
+
+## Использование ИИ
+
+ChatGPT: анализ задания, макеты Figma, настройка проекта и документация. Astra 6.2: независимый анализ требований.
+
+Статус: каркас готов, функциональность каталога ещё не реализована.
