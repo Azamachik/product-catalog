@@ -2,7 +2,9 @@
 
 Тестовое задание: адаптивный SPA-каталог с поиском и просмотром товара.
 
-[Макеты Figma: Nothing × TE · финальная версия](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/)
+[Открыть демо на Vercel](https://product-catalog-navy-nu.vercel.app/)
+
+[Макеты Figma](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/)
 
 ## Запуск
 
