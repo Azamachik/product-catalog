@@ -86,7 +86,9 @@ test("uses a subtle hover zoom and respects reduced motion", async ({
   const image = panel.locator("img")
   await expect(image).toHaveJSProperty("naturalWidth", 510)
   await expect(image).toHaveCSS("scale", "none")
-  await panel.hover()
+  await page
+    .getByRole("button", { name: "Открыть товар: Смарт-часы X100" })
+    .hover()
   await expect(image).toHaveCSS("scale", "1.025")
   await page.emulateMedia({ reducedMotion: "reduce" })
   await expect(image).toHaveCSS("scale", "none")

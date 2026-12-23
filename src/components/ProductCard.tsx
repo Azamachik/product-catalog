@@ -3,9 +3,14 @@ import { ProductImage } from "@/components/ProductImage"
 import { Card, CardContent } from "@/components/ui/card"
 import { formatPrice, type Product } from "@/lib/products"
 
-export function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+  product: Product
+  onOpen: (product: Product, trigger: HTMLButtonElement) => void
+}
+
+export function ProductCard({ product, onOpen }: ProductCardProps) {
   return (
-    <Card className="h-full gap-0 rounded-none bg-transparent py-0 text-foreground ring-0">
+    <Card className="relative h-full gap-0 overflow-visible rounded-none bg-transparent py-0 text-foreground ring-0">
       <ProductImage
         key={product.image}
         src={product.image}
@@ -24,10 +29,17 @@ export function ProductCard({ product }: { product: Product }) {
           </p>
           <ArrowUpRight
             aria-hidden="true"
-            className="size-5 shrink-0 text-primary opacity-0 transition-opacity group-hover/card:opacity-100 motion-reduce:transition-none"
+            className="size-5 shrink-0 text-primary opacity-0 transition-opacity group-hover/card:opacity-100 group-focus-within/card:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none"
           />
         </div>
       </CardContent>
+      <button
+        type="button"
+        aria-label={`Открыть товар: ${product.title}`}
+        aria-haspopup="dialog"
+        className="absolute inset-0 cursor-pointer rounded-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        onClick={(event) => onOpen(product, event.currentTarget)}
+      />
     </Card>
   )
 }

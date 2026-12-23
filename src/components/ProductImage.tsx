@@ -5,9 +5,14 @@ import { Skeleton } from "@/components/ui/skeleton"
 interface ProductImageProps {
   src: string
   alt: string
+  loading?: "lazy" | "eager"
 }
 
-export function ProductImage({ src, alt }: ProductImageProps) {
+export function ProductImage({
+  src,
+  alt,
+  loading = "lazy",
+}: ProductImageProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     "loading",
   )
@@ -31,7 +36,7 @@ export function ProductImage({ src, alt }: ProductImageProps) {
           <img
             src={src}
             alt={alt}
-            loading="lazy"
+            loading={loading}
             decoding="async"
             referrerPolicy="no-referrer"
             className={`absolute inset-0 size-full object-cover motion-safe:transition-[opacity,scale] motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover/card:scale-[1.025] ${status === "loading" ? "opacity-0" : ""}`}
