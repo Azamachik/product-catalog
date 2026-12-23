@@ -2,7 +2,7 @@
 
 Тестовое задание: адаптивный SPA-каталог с поиском и просмотром товара.
 
-[Макет Figma: Nothing × Teenage Engineering](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2-%E2%80%94-%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5?node-id=7-3)
+[Макеты Figma: Nothing × TE · финальная версия](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/)
 
 ## Запуск
 
@@ -19,6 +19,12 @@ pnpm dev
 
 React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Base UI), Lucide, Inter. Vitest, Playwright, ESLint, Prettier, Husky, lint-staged и GitHub Actions для проверок.
 
+## Решения
+
+- SPA без бэкенда: один fetch из products.json, поиск по названию и отображение порциями по 8 товаров на клиенте.
+- Dialog на десктопе, Drawer на тач-устройствах и узких экранах; клавиатурное управление и возврат фокуса.
+- Локальные WebP с lazy loading, скелетонами и заглушкой при ошибке.
+
 ## Документация
 
 - [Требования](docs/requirements.md)
@@ -31,6 +37,6 @@ React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Base UI), Lucide, Inter. Vites
 
 ## Использование ИИ
 
-ChatGPT: анализ задания, макеты Figma, иллюстрации товаров, настройка проекта и документация. Astra 6.2: независимый анализ требований.
+ChatGPT/Codex: анализ задания, макеты Figma, генерация иллюстраций, реализация и рефакторинг кода, тестирование и документация. Astra 6.2: независимый анализ требований.
 
 Для 18 исходных товаров подготовлены локальные AI-иллюстрации (не фотографии реальных моделей). В products.json заменены только ссылки на изображения.

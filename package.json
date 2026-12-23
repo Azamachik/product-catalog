@@ -11,7 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run --dir src --passWithNoTests",
+    "test": "vitest run --dir src",
     "test:watch": "vitest --dir src",
     "test:e2e": "playwright test",
     "prepare": "husky"
