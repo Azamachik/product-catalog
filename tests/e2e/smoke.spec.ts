@@ -34,6 +34,11 @@ for (const [width, columns] of [
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)
-    await page.screenshot({ path: testInfo.outputPath("catalog.png") })
+    await expect(grid).toHaveCSS("opacity", "1")
+    await expect(grid.locator("img").first()).toHaveCSS("opacity", "1")
+    await page.screenshot({
+      path: testInfo.outputPath("catalog.png"),
+      animations: "disabled",
+    })
   })
 }

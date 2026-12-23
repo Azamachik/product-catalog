@@ -1,9 +1,8 @@
 import { AlertCircle, Search } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { ProductCard } from "@/components/ProductCard"
 import { useProducts } from "@/hooks/useProducts"
-import { formatPrice } from "@/lib/products"
 import { CatalogGridSkeleton } from "@/components/CatalogGridSkeleton"
 import { Input } from "@/components/ui/input"
 
@@ -48,7 +47,7 @@ export default function App() {
               type="search"
               aria-label="Поиск по названию"
               placeholder="Поиск по названию"
-              className="h-12 rounded-md bg-card pl-12 text-base"
+              className="h-12 rounded-md border-border bg-transparent pl-12 text-base focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary disabled:bg-muted/40 disabled:opacity-100"
               disabled
             />
           </div>
@@ -84,7 +83,10 @@ export default function App() {
               <AlertDescription className="text-muted-foreground">
                 Проверьте соединение и повторите попытку.
               </AlertDescription>
-              <Button onClick={retry} className="mt-1 h-11 px-6">
+              <Button
+                onClick={retry}
+                className="mt-1 h-11 px-6 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
                 Повторить
               </Button>
             </Alert>
@@ -95,20 +97,10 @@ export default function App() {
                 Нет товаров
               </p>
             ) : (
-              <ul className="catalog-grid">
+              <ul className="catalog-grid motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
                 {state.products.map((product) => (
-                  <li key={product.id}>
-                    <Card className="h-full gap-0 rounded-none border border-border py-0 ring-0">
-                      <CardContent className="grid min-h-24 content-center gap-1 p-3">
-                        <p className="text-xs text-muted-foreground">
-                          {product.category}
-                        </p>
-                        <h3 className="font-semibold">{product.title}</h3>
-                        <p className="font-mono text-base font-semibold tabular-nums">
-                          {formatPrice(product.price)}
-                        </p>
-                      </CardContent>
-                    </Card>
+                  <li key={product.id} className="min-w-0">
+                    <ProductCard product={product} />
                   </li>
                 ))}
               </ul>

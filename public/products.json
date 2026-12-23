@@ -4,7 +4,7 @@
     "title": "Смарт-часы X100",
     "price": 7490,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/1/600/600",
+    "image": "products/1.webp",
     "description": "Водонепроницаемые, GPS, 7-дневный аккумулятор"
   },
   {
@@ -12,7 +12,7 @@
     "title": "Беспроводные наушники AirBeat",
     "price": 4990,
     "category": "Аудио",
-    "image": "https://picsum.photos/id/2/600/600",
+    "image": "products/2.webp",
     "description": "Активное шумоподавление, 30 часов работы, чехол в комплекте"
   },
   {
@@ -20,7 +20,7 @@
     "title": "Кофемашина Compacto",
     "price": 24990,
     "category": "Кухня",
-    "image": "https://picsum.photos/id/3/600/600",
+    "image": "products/3.webp",
     "description": "Рожковая, 15 бар, капучинатор, съёмный бак 1.5 л"
   },
   {
@@ -28,7 +28,7 @@
     "title": "Механическая клавиатура Type75",
     "price": 8990,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/4/600/600",
+    "image": "products/4.webp",
     "description": "75%, hot-swap переключатели, подсветка per-key, USB-C"
   },
   {
@@ -36,7 +36,7 @@
     "title": "Термокружка SteelGo 450 мл",
     "price": 1290,
     "category": "Кухня",
-    "image": "https://picsum.photos/id/5/600/600",
+    "image": "products/5.webp",
     "description": "Держит тепло 6 часов, не протекает, подходит для подстаканника"
   },
   {
@@ -44,7 +44,7 @@
     "title": "Портативная колонка BoomMini",
     "price": 3590,
     "category": "Аудио",
-    "image": "https://picsum.photos/id/6/600/600",
+    "image": "products/6.webp",
     "description": "20 Вт, защита IPX7, 12 часов работы, стереопара из двух колонок"
   },
   {
@@ -52,7 +52,7 @@
     "title": "Робот-пылесос CleanBot",
     "price": 19990,
     "category": "Дом",
-    "image": "https://picsum.photos/id/7/600/600",
+    "image": "products/7.webp",
     "description": "Лидар-навигация, влажная уборка, база самоочистки, приложение"
   },
   {
@@ -60,7 +60,7 @@
     "title": "Умная лампа GlowColor",
     "price": 1590,
     "category": "Дом",
-    "image": "https://picsum.photos/id/8/600/600",
+    "image": "products/8.webp",
     "description": "16 млн цветов, управление с телефона, сценарии по расписанию"
   },
   {
@@ -68,7 +68,7 @@
     "title": "Внешний аккумулятор PowerCell 20000",
     "price": 2290,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/9/600/600",
+    "image": "products/9.webp",
     "description": "65 Вт, два USB-C и USB-A, заряжает ноутбук, дисплей заряда"
   },
   {
@@ -76,7 +76,7 @@
     "title": "Кресло ErgoSoft",
     "price": 15900,
     "category": "Дом",
-    "image": "https://picsum.photos/id/10/600/600",
+    "image": "products/10.webp",
     "description": "Поясничная поддержка, сетчатая спинка, регулировка подлокотников 4D"
   },
   {
@@ -84,7 +84,7 @@
     "title": "Игровая мышь SwiftMouse",
     "price": 3290,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/11/600/600",
+    "image": "products/11.webp",
     "description": "Сенсор 26000 dpi, 59 г, оптические переключатели, 2.4 ГГц и Bluetooth"
   },
   {
@@ -92,7 +92,7 @@
     "title": "Фитнес-браслет PulseBand",
     "price": 3990,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/12/600/600",
+    "image": "products/12.webp",
     "description": "Пульс и SpO2, 110 тренировок, 14 дней без подзарядки"
   },
   {
@@ -100,7 +100,7 @@
     "title": "Электрочайник AquaBoil",
     "price": 2790,
     "category": "Кухня",
-    "image": "https://picsum.photos/id/13/600/600",
+    "image": "products/13.webp",
     "description": "Стеклянный корпус, подсветка, поддержание температуры 40–90 °C"
   },
   {
@@ -108,7 +108,7 @@
     "title": "Веб-камера ClearCam 1080p",
     "price": 4590,
     "category": "Гаджеты",
-    "image": "https://picsum.photos/id/14/600/600",
+    "image": "products/14.webp",
     "description": "1080p 60 fps, автофокус, шторка, шумоподавляющие микрофоны"
   },
   {
@@ -116,7 +116,7 @@
     "title": "Настольная лампа DeskLight",
     "price": 1890,
     "category": "Дом",
-    "image": "https://picsum.photos/id/15/600/600",
+    "image": "products/15.webp",
     "description": "3 температуры света, диммер, USB-порт в основании"
   },
   {
@@ -124,7 +124,7 @@
     "title": "Блендер MixPro",
     "price": 5490,
     "category": "Кухня",
-    "image": "https://picsum.photos/id/16/600/600",
+    "image": "products/16.webp",
     "description": "1200 Вт, чаша 1.8 л и бутылка to-go, измельчение льда"
   },
   {
@@ -132,7 +132,7 @@
     "title": "Коврик для мыши PadPro XL",
     "price": 990,
     "category": "Аксессуары",
-    "image": "https://picsum.photos/id/17/600/600",
+    "image": "products/17.webp",
     "description": "900×400 мм, прошитые края, тканевая поверхность, антискольжение"
   },
   {
@@ -140,7 +140,7 @@
     "title": "USB-хаб HubMax 7-в-1",
     "price": 2190,
     "category": "Аксессуары",
-    "image": "https://picsum.photos/id/18/600/600",
+    "image": "products/18.webp",
     "description": "HDMI 4K, SD/microSD, 3×USB 3.0, PD-проход 100 Вт"
   }
 ]

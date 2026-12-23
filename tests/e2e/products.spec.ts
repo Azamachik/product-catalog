@@ -41,6 +41,8 @@ test("recovers from HTTP failure without reloading the page", async ({
   await expect(page.getByRole("alert")).toContainText(
     "Не удалось загрузить товары",
   )
+  await page.keyboard.press("Tab")
+  await expect(page.getByRole("button", { name: "Повторить" })).toBeFocused()
   await page.unroute("**/products.json")
   await page.getByRole("button", { name: "Повторить" }).click()
   await expect(page.getByRole("status")).toHaveText("Товаров: 18")
