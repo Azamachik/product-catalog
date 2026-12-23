@@ -21,7 +21,7 @@ test("opens product details, renders its data, and restores focus after closing"
   await expect(image).toHaveAttribute("loading", "eager")
   await expect(image).toHaveJSProperty("naturalWidth", 510)
   await expect(image).toHaveCSS("opacity", "1")
-  await expect(dialog.getByRole("button", { name: "Купить" })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Купить" })).toBeEnabled()
   await page.screenshot({
     path: testInfo.outputPath("desktop-details.png"),
     animations: "disabled",

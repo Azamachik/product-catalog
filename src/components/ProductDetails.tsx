@@ -24,6 +24,7 @@ interface ProductDetailsProps {
   open: boolean
   triggerRef: RefObject<HTMLButtonElement | null>
   onOpenChange: (open: boolean) => void
+  onPurchase: (product: Product) => void
 }
 
 export function ProductDetails({
@@ -32,8 +33,21 @@ export function ProductDetails({
   open,
   triggerRef,
   onOpenChange,
+  onPurchase,
 }: ProductDetailsProps) {
-  const body = <ProductDetailsBody product={product} drawer={drawer} />
+  function buy() {
+    onPurchase(product)
+    onOpenChange(false)
+  }
+
+  const body = (
+    <ProductDetailsBody
+      product={product}
+      drawer={drawer}
+      onPurchase={buy}
+      purchasingDisabled={!open}
+    />
+  )
 
   if (drawer) {
     return (
@@ -66,9 +80,13 @@ export function ProductDetails({
 function ProductDetailsBody({
   product,
   drawer,
+  onPurchase,
+  purchasingDisabled,
 }: {
   product: Product
   drawer: boolean
+  onPurchase: () => void
+  purchasingDisabled: boolean
 }) {
   const Title = drawer ? DrawerTitle : DialogTitle
   const Description = drawer ? DrawerDescription : DialogDescription
@@ -152,10 +170,14 @@ function ProductDetailsBody({
           </p>
           <Button
             className="h-12 w-full rounded-sm text-base font-semibold"
-            disabled
+            onClick={onPurchase}
+            disabled={purchasingDisabled}
           >
             Купить
           </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            Демо-покупка без списания средств
+          </p>
         </div>
       </div>
     </div>

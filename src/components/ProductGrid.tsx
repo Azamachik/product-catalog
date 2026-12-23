@@ -9,12 +9,14 @@ interface ProductGridProps {
   products: Product[]
   visibleCount: number
   onVisibleCountChange: (count: number) => void
+  onPurchase: (product: Product) => void
 }
 
 export function ProductGrid({
   products,
   visibleCount,
   onVisibleCountChange,
+  onPurchase,
 }: ProductGridProps) {
   const moreButton = useRef<HTMLButtonElement>(null)
   const { detail, triggerRef, openProduct, changeOpen } = useProductDetails()
@@ -56,6 +58,7 @@ export function ProductGrid({
           open={detail.open}
           triggerRef={triggerRef}
           onOpenChange={changeOpen}
+          onPurchase={onPurchase}
         />
       )}
       {products.length > PRODUCT_PAGE_SIZE && (

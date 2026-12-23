@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/empty"
 import { CatalogGridSkeleton } from "@/components/CatalogGridSkeleton"
 import { ProductGrid } from "@/components/ProductGrid"
-import { filterProducts } from "@/lib/products"
+import { filterProducts, type Product } from "@/lib/products"
 import type { ProductsState } from "@/hooks/useProducts"
 
 interface CatalogResultsProps {
@@ -18,6 +18,7 @@ interface CatalogResultsProps {
   visibleCount: number
   onVisibleCountChange: (count: number) => void
   onRetry: () => void
+  onPurchase: (product: Product) => void
   onClear: () => void
 }
 
@@ -27,6 +28,7 @@ export function CatalogResults({
   visibleCount,
   onVisibleCountChange,
   onRetry,
+  onPurchase,
   onClear,
 }: CatalogResultsProps) {
   const products =
@@ -106,6 +108,7 @@ export function CatalogResults({
             products={products}
             visibleCount={visibleCount}
             onVisibleCountChange={onVisibleCountChange}
+            onPurchase={onPurchase}
           />
         ))}
     </section>
