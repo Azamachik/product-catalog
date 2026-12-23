@@ -44,9 +44,13 @@ export function ProductGrid({
   return (
     <>
       <ul className="catalog-grid motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
-        {products.slice(0, visibleCount).map((product) => (
+        {products.slice(0, visibleCount).map((product, index) => (
           <li key={product.id} className="min-w-0">
-            <ProductCard product={product} onOpen={openProduct} />
+            <ProductCard
+              product={product}
+              priority={index === 0}
+              onOpen={openProduct}
+            />
           </li>
         ))}
       </ul>

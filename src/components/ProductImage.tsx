@@ -37,6 +37,7 @@ export function ProductImage({
             src={src}
             alt={alt}
             loading={loading}
+            fetchPriority={loading === "eager" ? "high" : undefined}
             decoding="async"
             referrerPolicy="no-referrer"
             className={`absolute inset-0 size-full object-cover motion-safe:transition-[opacity,scale] motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover/card:scale-[1.025] ${status === "loading" ? "opacity-0" : ""}`}

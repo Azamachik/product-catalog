@@ -13,7 +13,14 @@ export function useProducts() {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetchProducts(controller.signal).then(
+    const demoFailure =
+      requestId === 0 &&
+      new URLSearchParams(window.location.search).get("demo") === "error"
+    const request = demoFailure
+      ? Promise.reject(new Error("Demo loading failure"))
+      : fetchProducts(controller.signal)
+
+    request.then(
       (products) => {
         if (!controller.signal.aborted)
           setState({ status: "success", products })

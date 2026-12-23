@@ -1,10 +1,16 @@
 # Каталог товаров
 
+[![CI](https://github.com/Azamachik/product-catalog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Azamachik/product-catalog/actions/workflows/ci.yml)
+
 Тестовое задание: адаптивный SPA-каталог с поиском и просмотром товара.
 
 [Открыть демо на Vercel](https://product-catalog-navy-nu.vercel.app/)
 
+[Проверить ошибку загрузки](https://product-catalog-navy-nu.vercel.app/?demo=error) — имитация первого сбоя, «Повторить» загружает реальные данные.
+
 [Макеты Figma](https://www.figma.com/design/T9u2Ggx16q0KPZ9V9jKZSf/)
+
+![Интерфейс каталога товаров](docs/catalog-preview.jpg)
 
 ## Запуск
 
@@ -25,7 +31,7 @@ React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Base UI), Lucide, Inter. Vites
 
 - SPA без бэкенда: один fetch из products.json, поиск по названию и отображение порциями по 8 товаров на клиенте.
 - Dialog на десктопе, Drawer на тач-устройствах и узких экранах; клавиатурное управление и возврат фокуса.
-- Локальные WebP с lazy loading, скелетонами и заглушкой при ошибке.
+- Локальные WebP: первый товар загружается приоритетно, остальные лениво; скелетоны и заглушка при ошибке.
 
 ## Документация
 

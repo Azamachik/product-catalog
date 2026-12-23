@@ -5,16 +5,22 @@ import { formatPrice, type Product } from "@/lib/products"
 
 interface ProductCardProps {
   product: Product
+  priority?: boolean
   onOpen: (product: Product, trigger: HTMLButtonElement) => void
 }
 
-export function ProductCard({ product, onOpen }: ProductCardProps) {
+export function ProductCard({
+  product,
+  priority = false,
+  onOpen,
+}: ProductCardProps) {
   return (
     <Card className="relative h-full gap-0 overflow-visible rounded-none bg-transparent py-0 text-foreground ring-0">
       <ProductImage
         key={product.image}
         src={product.image}
         alt={product.title}
+        loading={priority ? "eager" : "lazy"}
       />
       <CardContent className="flex flex-1 flex-col gap-1 px-0 pt-3">
         <p className="text-xs leading-4 text-muted-foreground">

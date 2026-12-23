@@ -49,6 +49,26 @@ test("recovers from HTTP failure without reloading the page", async ({
   await expect(page.getByRole("alert")).toHaveCount(0)
 })
 
+test("demonstrates an initial failure by URL and retries the real JSON request", async ({
+  page,
+}) => {
+  let requests = 0
+  page.on("request", (request) => {
+    if (request.url().endsWith("/products.json")) requests += 1
+  })
+
+  await page.goto("/?demo=error")
+  await expect(page.getByRole("alert")).toContainText(
+    "Не удалось загрузить товары",
+  )
+  expect(requests).toBe(0)
+  await page.getByRole("button", { name: "Повторить" }).click()
+  await expect(page.getByRole("status")).toHaveText("Товаров: 18")
+  await expect(page.getByRole("alert")).toHaveCount(0)
+  expect(requests).toBe(1)
+  await expect(page).toHaveURL(/\?demo=error$/)
+})
+
 test("shows an error when the network request is aborted", async ({ page }) => {
   await page.route("**/products.json", (route) => route.abort())
   await page.goto("/")
