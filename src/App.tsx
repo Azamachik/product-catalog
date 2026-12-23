@@ -1,111 +1,50 @@
-import { AlertCircle, Search } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
-import { ProductCard } from "@/components/ProductCard"
+import { useRef, useState } from "react"
+import { CatalogHeader } from "@/components/CatalogHeader"
+import { CatalogSearch } from "@/components/CatalogSearch"
+import { CatalogResults } from "@/components/CatalogResults"
+import { PRODUCT_PAGE_SIZE } from "@/lib/products"
 import { useProducts } from "@/hooks/useProducts"
-import { CatalogGridSkeleton } from "@/components/CatalogGridSkeleton"
-import { Input } from "@/components/ui/input"
 
 export default function App() {
   const { state, retry } = useProducts()
+  const [query, setQuery] = useState("")
+  const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE)
+  const searchInput = useRef<HTMLInputElement>(null)
+
+  function changeQuery(value: string) {
+    setQuery(value)
+    setVisibleCount(PRODUCT_PAGE_SIZE)
+  }
+
+  function clearSearch() {
+    changeQuery("")
+    searchInput.current?.focus()
+  }
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-border">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-16">
-          <div className="flex shrink-0 items-center gap-2">
-            <img
-              src={`${import.meta.env.BASE_URL}logo.svg`}
-              alt=""
-              className="size-5 shrink-0"
-              width={20}
-              height={20}
-            />
-            <img
-              src={`${import.meta.env.BASE_URL}wordmark.svg`}
-              alt="catalog."
-              width={112}
-              height={24}
-              className="h-6 w-28"
-            />
-          </div>
-          <span className="text-sm text-muted-foreground">Покупок: 0</span>
-        </div>
-      </header>
-
+      <CatalogHeader purchaseCount={0} />
       <main className="mx-auto max-w-[1440px] px-4 pt-8 pb-12 sm:px-6 lg:px-16 lg:pt-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight sm:text-5xl xl:text-[3.375rem]">
             Каталог товаров
           </h1>
-          <div className="relative w-full lg:max-w-[380px]">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
-            />
-            <Input
-              type="search"
-              aria-label="Поиск по названию"
-              placeholder="Поиск по названию"
-              className="h-12 rounded-md border-border bg-transparent pl-12 text-base focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary disabled:bg-muted/40 disabled:opacity-100"
-              disabled
-            />
-          </div>
+          <CatalogSearch
+            query={query}
+            disabled={state.status !== "success"}
+            inputRef={searchInput}
+            onChange={changeQuery}
+            onClear={clearSearch}
+          />
         </div>
-
-        <section aria-labelledby="catalog-heading" className="mt-7 lg:mt-9">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="catalog-heading" className="text-sm font-semibold">
-              Все товары
-            </h2>
-            <p
-              role="status"
-              className="font-mono text-sm text-muted-foreground tabular-nums"
-            >
-              {state.status === "loading"
-                ? "Загрузка товаров…"
-                : state.status === "success"
-                  ? `Товаров: ${state.products.length}`
-                  : "Не загружено"}
-            </p>
-          </div>
-
-          {state.status === "loading" && <CatalogGridSkeleton />}
-          {state.status === "error" && (
-            <Alert
-              variant="destructive"
-              className="flex flex-col items-center gap-3 rounded-none p-10 text-center"
-            >
-              <AlertCircle aria-hidden="true" className="size-7" />
-              <AlertTitle className="text-lg font-semibold">
-                Не удалось загрузить товары
-              </AlertTitle>
-              <AlertDescription className="text-muted-foreground">
-                Проверьте соединение и повторите попытку.
-              </AlertDescription>
-              <Button
-                onClick={retry}
-                className="mt-1 h-11 px-6 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Повторить
-              </Button>
-            </Alert>
-          )}
-          {state.status === "success" &&
-            (state.products.length === 0 ? (
-              <p className="border border-border p-8 text-center text-muted-foreground">
-                Нет товаров
-              </p>
-            ) : (
-              <ul className="catalog-grid motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
-                {state.products.map((product) => (
-                  <li key={product.id} className="min-w-0">
-                    <ProductCard product={product} />
-                  </li>
-                ))}
-              </ul>
-            ))}
-        </section>
+        <CatalogResults
+          state={state}
+          query={query}
+          visibleCount={visibleCount}
+          onVisibleCountChange={setVisibleCount}
+          onRetry={retry}
+          onClear={clearSearch}
+        />
       </main>
     </div>
   )

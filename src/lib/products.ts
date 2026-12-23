@@ -1,3 +1,5 @@
+export const PRODUCT_PAGE_SIZE = 8
+
 export interface Product {
   id: number
   title: string
@@ -53,3 +55,10 @@ const priceFormatter = new Intl.NumberFormat("ru-RU", {
 })
 
 export const formatPrice = (price: number) => priceFormatter.format(price)
+
+export function filterProducts(products: Product[], query: string): Product[] {
+  const search = query.trim().toLowerCase()
+  return search
+    ? products.filter((product) => product.title.toLowerCase().includes(search))
+    : products
+}

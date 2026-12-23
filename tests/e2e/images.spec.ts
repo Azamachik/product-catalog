@@ -8,7 +8,13 @@ test("renders all 18 distinct local product illustrations with accessible alt te
   await page.goto("/")
   await expect(page.getByRole("status")).toHaveText("Товаров: 18")
   const images = page.locator(".catalog-grid > li img")
-  await expect(images).toHaveCount(18)
+  await expect(images).toHaveCount(8)
+  for (const count of [16, 18]) {
+    await page
+      .getByRole("button", { name: "Показать ещё" })
+      .scrollIntoViewIfNeeded()
+    await expect(images).toHaveCount(count)
+  }
   const sources = await images.evaluateAll((elements) =>
     elements.map((element) => (element as HTMLImageElement).src),
   )
@@ -65,7 +71,7 @@ test("replaces a failed image with a stable fallback without hiding the other pr
   })
   await expect(fallback).toBeVisible()
   await expect(fallback).toContainText("Нет изображения")
-  await expect(page.locator(".catalog-grid > li")).toHaveCount(18)
+  await expect(page.locator(".catalog-grid > li")).toHaveCount(8)
   await expect(
     page.getByRole("img", { name: "Беспроводные наушники AirBeat" }),
   ).toHaveJSProperty("naturalWidth", 510)

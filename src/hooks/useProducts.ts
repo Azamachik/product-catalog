@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { fetchProducts, type Product } from "@/lib/products"
 
-type ProductsState =
+export type ProductsState =
   | { status: "loading" }
   | { status: "success"; products: Product[] }
   | { status: "error" }

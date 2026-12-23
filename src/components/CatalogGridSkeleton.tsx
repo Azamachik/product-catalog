@@ -1,10 +1,11 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { PRODUCT_PAGE_SIZE } from "@/lib/products"
 
 export function CatalogGridSkeleton() {
   return (
     <div aria-hidden="true" className="catalog-grid">
-      {Array.from({ length: 8 }, (_, index) => (
+      {Array.from({ length: PRODUCT_PAGE_SIZE }, (_, index) => (
         <Card
           key={index}
           className="gap-0 rounded-none bg-transparent py-0 ring-0"
