@@ -1,0 +1,8 @@
+dist
+node_modules
+playwright-report
+test-results
+pnpm-lock.yaml
+.husky/_
+public/products.json
+products.json
